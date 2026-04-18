@@ -1,0 +1,40 @@
+<div class="user-view-container">
+  <h2>Gestão de Usuários</h2>
+  
+  <form (ngSubmit)="saveUser()">
+    <input type="text" [(ngModel)]="currentUser.name" name="name" placeholder="Nome" required>
+    <input type="email" [(ngModel)]="currentUser.email" name="email" placeholder="Email" required>
+    <select [(ngModel)]="currentUser.role" name="role">
+      <option value="Admin">Admin</option>
+      <option value="User">User</option>
+    </select>
+    <button type="submit">{{ isEditing ? 'Atualizar' : 'Cadastrar' }}</button>
+    <button type="button" (click)="resetForm()" *ngIf="isEditing">Cancelar</button>
+  </form>
+
+  <hr>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Papel</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button (click)="editUser(user)">Editar</button>
+          <button (click)="deleteUser(user.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
